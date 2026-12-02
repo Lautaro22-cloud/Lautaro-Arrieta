@@ -593,6 +593,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 (function(){
   var C = window.CONFIG;
   function dl(ev, p){ window.dataLayer = window.dataLayer || []; var o = {event: ev}; for(var k in (p||{})) o[k] = p[k]; window.dataLayer.push(o); }
+  function cl(ev){ try{ if(window.clarity) window.clarity('event', ev); }catch(e){} }   // eventos propios en Clarity para ver en qué paso se cae la gente
+  var iniciada = false;
   var form = document.getElementById('form');
   var pages = form.querySelectorAll('.page');
   var stepBars = [document.getElementById('s1'),document.getElementById('s2'),document.getElementById('s3')];
@@ -770,6 +772,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     list.forEach(function(st){ io.observe(st.fig.querySelector('.vid-frame')); });
   })();
 
+  /* ---------- La ficha entró en pantalla (para medir cuántos llegan a verla) ---------- */
+  if('IntersectionObserver' in window){
+    var fichaIO = new IntersectionObserver(function(es){
+      if(es[0].isIntersecting){ dl('ficha_vista'); cl('ficha_vista'); fichaIO.disconnect(); }
+    }, {threshold:0.3});
+    fichaIO.observe(document.getElementById('ficha'));
+  }
+
   /* ---------- UTMs ---------- */
   var params = new URLSearchParams(location.search);
   var utm = {};
@@ -824,7 +834,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   form.addEventListener('click', function(e){
     var next = e.target.getAttribute('data-next');
     var prev = e.target.getAttribute('data-prev');
-    if(next){ var cur = Number(next) - 1; if(validate(cur)){ dl('ficha_paso', {paso: cur}); show(Number(next)); } }
+    if(next){ var cur = Number(next) - 1; if(validate(cur)){
+      dl('ficha_paso', {paso: cur});
+      cl('ficha_paso_' + cur);
+      if(cur === 1 && !iniciada){ iniciada = true; fbq('trackCustom', 'FichaIniciada'); }   // volumen intermedio: respondió el paso 1 y siguió
+      show(Number(next));
+    } }
     if(prev){ show(Number(prev)); }
   });
 
@@ -858,6 +873,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     Object.keys(utm).forEach(function(k){ lead[k] = utm[k]; });
     lead.califica = califica(lead) ? 'si' : 'no';
     dl('ficha_paso', {paso: 3});
+    fbq('track', 'SubmitApplication');      // completó la ficha, califique o no (evento con más volumen)
+    cl('ficha_enviada'); cl(lead.califica === 'si' ? 'ficha_califica' : 'ficha_no_califica');
     dl('generate_lead', {califica: lead.califica, programa: lead.programa, precio: lead.precio, fuente: utm.utm_source || 'directo'});
     lead.fecha = new Date().toISOString();
     lead.estado = 'formulario';
