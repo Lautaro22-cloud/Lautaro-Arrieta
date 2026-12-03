@@ -264,6 +264,22 @@ footer a{color:var(--muted)}
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
+<script>
+/* La página siempre abre arriba: ignora anclas (#ficha) y la posición que restaura el navegador de Instagram/Facebook.
+   Si la persona empieza a scrollear por su cuenta, deja de intervenir. */
+(function(){
+  try{ if('scrollRestoration' in history) history.scrollRestoration = 'manual'; }catch(e){}
+  try{ if(location.hash) history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+  var tocó = false;
+  ['touchstart','wheel','keydown','mousedown'].forEach(function(ev){ window.addEventListener(ev, function(){ tocó = true; }, {passive:true, once:true}); });
+  function arriba(){ if(!tocó && (window.scrollY || document.documentElement.scrollTop)) window.scrollTo({top:0, left:0, behavior:'instant'}); }
+  arriba();
+  document.addEventListener('DOMContentLoaded', arriba);
+  window.addEventListener('load', function(){ arriba(); setTimeout(arriba, 400); setTimeout(arriba, 1200); });
+  window.addEventListener('pageshow', arriba);
+})();
+</script>
+
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#">Lautaro Arrieta<small>Sistema de Adquisición Predecible™</small></a>
