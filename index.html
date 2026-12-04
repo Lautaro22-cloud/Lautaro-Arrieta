@@ -76,8 +76,8 @@ a{color:var(--pine)}
 .wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 20px}
 
 /* ---------- Top bar ---------- */
-.top{padding:22px 0}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.top{padding:18px 0 0}
+.top .wrap{display:flex;align-items:center;justify-content:flex-end;gap:16px}
 .brand{font-weight:800;font-size:17px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
 .brand small{display:block;font-weight:500;font-size:13px;color:var(--muted);letter-spacing:0}
 .top-link{font-size:15px;font-weight:600;color:var(--pine);text-decoration:none;border-bottom:2px solid var(--amber);padding-bottom:2px}
@@ -85,8 +85,11 @@ a{color:var(--pine)}
 /* ---------- Hero ---------- */
 .hero{padding:28px 0 72px}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:56px;align-items:start}
-.hero h1{font-size:clamp(34px,4.6vw,58px);line-height:1.02;letter-spacing:-.035em;font-weight:800;max-width:15ch}
-.hero .lead{margin-top:22px;font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:52ch}
+.hero-intro{text-align:center;margin-bottom:44px}
+.hero h1 .l1{display:block}
+.eyebrow{display:inline-block;max-width:100%;font-size:14.5px;font-weight:700;line-height:1.35;color:var(--pine);background:var(--paper-2);border:1px solid var(--line);padding:9px 18px;border-radius:999px;margin-bottom:24px;text-wrap:balance}
+.hero h1{font-size:clamp(34px,4.6vw,58px);line-height:1.04;letter-spacing:-.035em;font-weight:800;max-width:24ch;margin-inline:auto;text-wrap:balance}
+.hero .lead{margin:22px auto 0;font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:60ch}
 .hero .lead strong{color:var(--ink);font-weight:600}
 /* Video player (4:3, como los videos de Vimeo) */
 .vid{margin:0;width:100%;max-width:100%;display:grid;gap:14px;min-width:0}
@@ -103,7 +106,8 @@ a{color:var(--pine)}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .btn.btn-wa{background:transparent;color:var(--pine);border:1.5px solid var(--pine)}
 .btn.btn-wa:hover{background:#E2EEEA}
-.hero .vid{margin-top:32px}
+.hero .vid{margin-top:0}
+.hero .vid-title{text-align:center;font-size:19px}
 .proof-line{margin-top:18px;font-size:15px;color:var(--muted)}
 .proof-line b{color:var(--ink)}
 
@@ -112,12 +116,12 @@ a{color:var(--pine)}
 .ficha-head{background:var(--pine);color:var(--white);padding:22px 26px 20px}
 .ficha-head h2{font-size:22px;letter-spacing:-.02em;font-weight:700}
 .ficha-head p{font-size:14px;color:#CFE0DB;margin-top:4px}
-.steps{display:flex;gap:6px;margin-top:16px}
-.steps span{height:5px;flex:1;border-radius:3px;background:rgba(255,255,255,.22)}
-.steps span.on{background:var(--amber)}
+.prog{height:6px;border-radius:3px;background:rgba(255,255,255,.22);margin-top:16px;overflow:hidden}
+.prog span{display:block;height:100%;width:0;border-radius:3px;background:var(--amber);transition:width .3s ease}
+.ficha-head .prog-label{font-size:13px;margin-top:8px;color:#CFE0DB;font-variant-numeric:tabular-nums}
 .ficha-body{padding:24px 26px 26px}
-.q{margin-bottom:20px;border:0}
-.q > label, .q > legend{display:flex;gap:10px;font-weight:600;font-size:15.5px;line-height:1.35;margin-bottom:10px;color:var(--ink)}
+.q{margin-bottom:22px;border:0}
+.q > label, .q > legend{display:block;font-weight:700;font-size:18px;line-height:1.3;margin-bottom:14px;color:var(--ink)}
 .q .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--paper-2);color:var(--pine);font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
 .q input[type=text],.q input[type=email],.q input[type=tel]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--paper);color:var(--ink)}
 .q input:focus{outline:none;border-color:var(--pine);background:var(--white)}
@@ -150,7 +154,14 @@ a{color:var(--pine)}
 .q.invalid input[type=text],.q.invalid input[type=email],.q.invalid input[type=tel]{border-color:var(--error)}
 .btn{display:inline-flex;align-items:center;justify-content:center;width:100%;text-decoration:none;font:inherit;font-weight:700;font-size:17px;padding:16px 20px;border:0;border-radius:var(--radius-sm);background:var(--amber);color:var(--ink);cursor:pointer;transition:background .15s}
 .btn:hover{background:var(--amber-deep)}
-.btn[disabled]{opacity:.6;cursor:wait}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn[disabled]:hover{background:var(--amber)}
+.nav-row .btn:not(.back){flex:1}
+.page{animation:rise .25s ease-out}
+.step-title{font-weight:700;font-size:18px;line-height:1.3;margin-bottom:14px;color:var(--ink)}
+.page.multi .q{margin-bottom:14px}
+.page.multi .nav-row{margin-top:22px}
+.page.multi .q > label{font-size:14.5px;font-weight:600;margin-bottom:6px;color:var(--muted)}
 .fine{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
 .nav-row{display:flex;gap:10px}
 .nav-row .back{flex:0 0 auto;width:auto;background:var(--paper-2);color:var(--ink);padding:16px 18px}
@@ -226,6 +237,40 @@ footer{padding:36px 0 48px;border-top:1px solid var(--line);font-size:14px;color
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:var(--muted)}
 
+/* Testimonios */
+.proof{background:var(--pine);color:var(--white);border-top:0}
+.proof .case-kicker{text-align:center}
+.proof-head{text-align:center}
+.proof-head h2{color:var(--white);margin:0 auto;max-width:20ch;text-wrap:balance}
+.proof-head .sub{color:#CFE0DB;margin:16px auto 0;max-width:58ch}
+.proof-group{margin-top:64px}
+.proof-group h3{font-size:clamp(22px,2.6vw,30px);letter-spacing:-.025em;line-height:1.15;text-align:center;color:var(--white);text-wrap:balance}
+.proof-group > p{margin:12px auto 0;max-width:62ch;text-align:center;color:#CFE0DB;font-size:17px}
+.shots{display:flex;gap:16px;justify-content:center;align-items:flex-start;margin-top:30px}
+.shot{display:block;flex:0 1 300px;padding:0;border:0;background:#fff;cursor:zoom-in;border-radius:18px;overflow:hidden;box-shadow:0 24px 44px -26px rgba(0,0,0,.7)}
+.shot img{display:block;width:100%;height:auto}
+.n3 .shot{flex-basis:calc((100% - 32px)/3);max-width:340px}
+.n4 .shot{flex-basis:calc((100% - 48px)/4);max-width:272px}
+.n2 .shot{flex-basis:calc((100% - 16px)/2);max-width:310px}
+.proof-group > .proof-hint{margin-top:18px;font-size:14px;color:#9DBDB6}
+.proof-cta{margin-top:72px;padding:36px 28px;border-radius:var(--radius-lg);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);text-align:center}
+.proof-cta h3{font-size:clamp(22px,2.6vw,30px);letter-spacing:-.025em;line-height:1.15;max-width:24ch;margin:0 auto;text-wrap:balance}
+.proof-cta p{margin:12px auto 0;max-width:56ch;color:#CFE0DB}
+.proof-cta .btn{width:auto;margin-top:24px;padding:18px 32px}
+.proof-cta .proof-fine{margin-top:20px;font-size:13px;color:#9DBDB6;max-width:60ch}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(5,20,19,.94);overflow:auto;padding:64px 16px 28px;-webkit-overflow-scrolling:touch}
+.lb[hidden]{display:none}
+.lb img{display:block;margin:0 auto;width:min(560px,100%);height:auto;border-radius:14px}
+.lb-x{position:fixed;top:12px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:30px;line-height:1;cursor:pointer}
+@media (max-width: 700px){
+  .proof-group{margin-top:52px}
+  .shots{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-16px;margin-right:-16px;padding:4px 16px 14px;scrollbar-width:none}
+  .shots::-webkit-scrollbar{display:none}
+  .shots .shot{flex:0 0 74%;max-width:none;scroll-snap-align:center}
+  .proof-cta{padding:28px 20px}
+  .proof-cta .btn{width:100%}
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 940px){
   .hero-grid{grid-template-columns:1fr;gap:32px}
@@ -238,8 +283,10 @@ footer a{color:var(--muted)}
   body{font-size:16px}
   .wrap{padding:0 16px}
   .hero{padding:12px 0 56px}
+  .hero-intro{margin-bottom:28px}
+  .eyebrow{font-size:13px;padding:8px 14px;margin-bottom:18px;border-radius:18px}
   .vid-cta{grid-template-columns:1fr}
-  .hero .vid{margin-top:24px}
+  .hero .vid{margin-top:0}
   .ficha-head,.ficha-body,.cal-intro{padding-left:18px;padding-right:18px}
   .lock,.unlocked-msg,.ficha-tip{margin-left:18px;margin-right:18px}
   .opts.two,.row2{grid-template-columns:1fr}
@@ -282,7 +329,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#">Lautaro Arrieta<small>Sistema de Adquisición Predecible™</small></a>
     <a class="top-link" href="#ficha">Reservar diagnóstico</a>
   </div>
 </header>
@@ -290,19 +336,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main>
   <!-- ================= HERO ================= -->
   <section class="hero">
+    <div class="wrap hero-intro">
+      <p class="eyebrow">Solo para mentores, coaches o profesionales con programas o mentorías</p>
+      <h1><span class="l1">Tu programa funciona.</span> Lo que no funciona es cómo te llegan los clientes.</h1>
+      <p class="lead">Dejá de adivinar si <strong>el problema es tu oferta, tu contenido o tus anuncios</strong>. En un diagnóstico gratuito de 45 minutos encontramos por qué <strong>a tus llamadas no llega gente lista para comprar</strong>, y por dónde empezar a resolverlo.</p>
+    </div>
     <div class="wrap hero-grid">
       <div>
-        <h1>Tu programa funciona. Lo que no funciona es cómo te llegan los clientes.</h1>
-        <p class="lead">Diagnóstico gratuito para <strong>profesionales que ya venden un programa high ticket</strong>. En 45 minutos revisamos tu mensaje, tu estructura y tu filtrado, y te llevás qué corregir antes de invertir un peso más en anuncios.</p>
-
-        <figure class="vid" data-cta-at="30">
-          <figcaption class="vid-title">Mirá esto antes de completar la ficha</figcaption>
+        <figure class="vid" data-role="caso" id="caso-video">
+          <figcaption class="vid-title">Paso 1: mirá el video</figcaption>
           <div class="vid-frame">
-            <iframe src="https://player.vimeo.com/video/1241372272?badge=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;vimeo_logo=0&amp;autopause=0&amp;playsinline=1&amp;player_id=0&amp;app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="Bienvenida al diagnóstico"></iframe>
+            <iframe src="https://player.vimeo.com/video/1241372271?badge=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;vimeo_logo=0&amp;autopause=0&amp;playsinline=1&amp;player_id=0&amp;app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="El caso de Ailén"></iframe>
             <button type="button" class="vid-sound" hidden>Tocá para escuchar</button>
           </div>
-          <div class="vid-cta one" hidden>
-            <a class="btn" href="#caso-video" data-cta="caso">Mirá el caso de éxito</a>
+          <div class="vid-cta" hidden>
+            <a class="btn" href="#ficha" data-cta="ficha">Agendar mi diagnóstico</a>
+            <a class="btn btn-wa" href="#" target="_blank" rel="noopener" data-cta="wa">Escribirme por WhatsApp</a>
           </div>
         </figure>
         <p class="proof-line">Con este sistema, una profesora de inglés para profesionales senior facturó <b>más de USD 30.000</b> desde que trabajamos juntos.</p>
@@ -313,10 +362,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="ficha-head">
           <h2 id="ficha-title">Ficha de diagnóstico</h2>
           <p id="ficha-sub">Completala en 2 minutos. Si hay fit, elegís el horario acá mismo.</p>
-          <div class="steps" aria-hidden="true"><span class="on" id="s1"></span><span id="s2"></span><span id="s3"></span></div>
+          <div class="prog" aria-hidden="true"><span id="prog-fill"></span></div>
+          <p class="prog-label" id="prog-label">Paso 1 de 8</p>
         </div>
 
-        <p class="ficha-tip" id="ficha-tip">¿Querés ver antes cómo trabajo? <a href="#caso-video" data-cta="caso">Mirá el caso de Ailén</a></p>
         <div class="lock" id="lock" role="status" hidden>
           <p><b>Para completar la ficha, mirá primero el caso de Ailén.</b> Son 3 minutos y medio: ahí ves exactamente qué revisamos en el diagnóstico. La ficha se habilita sola cuando llegás.</p>
           <div class="lock-bar" aria-hidden="true"><span id="lock-fill"></span></div>
@@ -326,16 +375,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="unlocked-msg" id="unlocked-msg" hidden>Listo, ya podés completar la ficha.</p>
 
         <form id="form" class="ficha-body" novalidate>
-          <!-- Página 1: tu programa -->
+          <!-- Paso 1 de 8 -->
           <div class="page" data-page="1">
             <div class="q" data-name="profesion">
-              <label for="profesion"><span class="n">1</span>¿A qué te dedicás?</label>
+              <label for="profesion">¿A qué te dedicás?</label>
               <input id="profesion" name="profesion" type="text" placeholder="Ej.: nutricionista, profesora de inglés" autocomplete="organization-title">
               <p class="err">Contanos a qué te dedicás.</p>
             </div>
+            <div class="nav-row">
+              <button type="button" class="btn" data-next="2" disabled>Siguiente</button>
+            </div>
+          </div>
 
+          <!-- Paso 2 de 8 -->
+          <div class="page" data-page="2" hidden>
             <fieldset class="q" data-name="programa">
-              <legend><span class="n">2</span>¿Tenés un programa high ticket armado?</legend>
+              <legend>¿Tenés un programa high ticket armado?</legend>
               <div class="opts">
                 <label class="opt"><input type="radio" name="programa" value="si_vendido"><span>Sí, y ya lo vendí</span></label>
                 <label class="opt"><input type="radio" name="programa" value="si_sin_vender"><span>Sí, pero todavía no lo vendí</span></label>
@@ -343,9 +398,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
               <p class="err">Elegí una opción.</p>
             </fieldset>
+            <div class="nav-row">
+              <button type="button" class="btn back" data-prev="1">Atrás</button>
+              <button type="button" class="btn" data-next="3" disabled>Siguiente</button>
+            </div>
+          </div>
 
+          <!-- Paso 3 de 8 -->
+          <div class="page" data-page="3" hidden>
             <fieldset class="q" data-name="precio">
-              <legend><span class="n">3</span>¿Cuánto cuesta tu programa?</legend>
+              <legend>¿Cuánto cuesta tu programa?</legend>
               <div class="opts two">
                 <label class="opt"><input type="radio" name="precio" value="menos_500"><span>Menos de USD 500</span></label>
                 <label class="opt"><input type="radio" name="precio" value="500_1000"><span>USD 500 a 1.000</span></label>
@@ -354,14 +416,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
               <p class="err">Elegí una opción.</p>
             </fieldset>
-
-            <button type="button" class="btn" data-next="2">Seguir</button>
+            <div class="nav-row">
+              <button type="button" class="btn back" data-prev="2">Atrás</button>
+              <button type="button" class="btn" data-next="4" disabled>Siguiente</button>
+            </div>
           </div>
 
-          <!-- Página 2: tu adquisición hoy -->
-          <div class="page" data-page="2" hidden>
+          <!-- Paso 4 de 8 -->
+          <div class="page" data-page="4" hidden>
             <fieldset class="q" data-name="facturacion">
-              <legend><span class="n">4</span>¿Cuánto facturás por mes hoy?</legend>
+              <legend>¿Cuánto facturás por mes hoy?</legend>
               <div class="opts two">
                 <label class="opt"><input type="radio" name="facturacion" value="menos_1k"><span>Menos de USD 1.000</span></label>
                 <label class="opt"><input type="radio" name="facturacion" value="1k_3k"><span>USD 1.000 a 3.000</span></label>
@@ -370,9 +434,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
               <p class="err">Elegí una opción.</p>
             </fieldset>
+            <div class="nav-row">
+              <button type="button" class="btn back" data-prev="3">Atrás</button>
+              <button type="button" class="btn" data-next="5" disabled>Siguiente</button>
+            </div>
+          </div>
 
+          <!-- Paso 5 de 8 -->
+          <div class="page" data-page="5" hidden>
             <fieldset class="q" data-name="origen">
-              <legend><span class="n">5</span>¿Cómo te llegan hoy la mayoría de tus clientes?</legend>
+              <legend>¿Cómo te llegan hoy la mayoría de tus clientes?</legend>
               <div class="opts two">
                 <label class="opt"><input type="radio" name="origen" value="recomendacion"><span>Recomendaciones</span></label>
                 <label class="opt"><input type="radio" name="origen" value="organico"><span>Contenido orgánico</span></label>
@@ -381,9 +452,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
               <p class="err">Elegí una opción.</p>
             </fieldset>
+            <div class="nav-row">
+              <button type="button" class="btn back" data-prev="4">Atrás</button>
+              <button type="button" class="btn" data-next="6" disabled>Siguiente</button>
+            </div>
+          </div>
 
+          <!-- Paso 6 de 8 -->
+          <div class="page" data-page="6" hidden>
             <fieldset class="q" data-name="ads">
-              <legend><span class="n">6</span>¿Ya invertiste en anuncios?</legend>
+              <legend>¿Ya invertiste en anuncios?</legend>
               <div class="opts">
                 <label class="opt"><input type="radio" name="ads" value="no"><span>No, nunca</span></label>
                 <label class="opt"><input type="radio" name="ads" value="promocionar"><span>Sí, con el botón promocionar</span></label>
@@ -391,51 +469,61 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
               <p class="err">Elegí una opción.</p>
             </fieldset>
-
             <div class="nav-row">
-              <button type="button" class="btn back" data-prev="1">Atrás</button>
-              <button type="button" class="btn" data-next="3">Seguir</button>
+              <button type="button" class="btn back" data-prev="5">Atrás</button>
+              <button type="button" class="btn" data-next="7" disabled>Siguiente</button>
             </div>
           </div>
 
-          <!-- Página 3: compromiso y contacto -->
-          <div class="page" data-page="3" hidden>
+          <!-- Paso 7 de 8 -->
+          <div class="page" data-page="7" hidden>
             <fieldset class="q" data-name="inversion">
-              <legend><span class="n">7</span>Si vemos que hay fit, ¿estás en condiciones de invertir en resolverlo en los próximos 30 días?</legend>
+              <legend>Si vemos que hay fit, ¿estás en condiciones de invertir en resolverlo en los próximos 30 días?</legend>
               <div class="opts">
                 <label class="opt"><input type="radio" name="inversion" value="si"><span>Sí, si veo que tiene sentido</span></label>
                 <label class="opt"><input type="radio" name="inversion" value="no"><span>No por ahora, solo quiero información</span></label>
               </div>
               <p class="err">Elegí una opción.</p>
             </fieldset>
+            <div class="nav-row">
+              <button type="button" class="btn back" data-prev="6">Atrás</button>
+              <button type="button" class="btn" data-next="8" disabled>Siguiente</button>
+            </div>
+          </div>
 
+          <!-- Paso 8 de 8: datos de contacto (todos juntos) -->
+          <div class="page multi" data-page="8" hidden>
+            <p class="step-title">¿A dónde te escribimos?</p>
             <div class="q" data-name="nombre">
-              <label for="nombre"><span class="n">8</span>Tus datos</label>
-              <input id="nombre" name="nombre" type="text" placeholder="Nombre y apellido" autocomplete="name">
+              <label for="nombre">Nombre y apellido</label>
+              <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" autocomplete="name">
               <p class="err">Completá tu nombre.</p>
             </div>
             <div class="q" data-name="email">
-              <input id="email" name="email" type="email" placeholder="Email" autocomplete="email" aria-label="Email">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="tuemail@ejemplo.com" autocomplete="email">
               <p class="err">Ingresá un email válido.</p>
             </div>
             <div class="q" data-name="whatsapp">
+              <label for="whatsapp">WhatsApp</label>
               <div class="tel">
                 <input id="wa_codigo" name="wa_codigo" type="tel" inputmode="tel" value="+54" autocomplete="tel-country-code" aria-label="Código de país">
-                <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" placeholder="WhatsApp (ej.: 11 2345 6789)" autocomplete="tel-national" aria-label="Número de WhatsApp">
+                <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" placeholder="11 2345 6789" autocomplete="tel-national" aria-label="Número de WhatsApp">
               </div>
               <p class="err">Completá el código de país (ej.: +54) y tu número de WhatsApp.</p>
             </div>
             <div class="q" data-name="instagram">
-              <input id="instagram" name="instagram" type="text" placeholder="@instagram" aria-label="Instagram">
+              <label for="instagram">Instagram</label>
+              <input id="instagram" name="instagram" type="text" placeholder="@usuario" autocomplete="off" autocapitalize="none">
               <p class="err">Ingresá tu Instagram.</p>
             </div>
-
             <div class="nav-row">
-              <button type="button" class="btn back" data-prev="2">Atrás</button>
-              <button type="submit" class="btn" id="submit">Ver horarios disponibles</button>
+              <button type="button" class="btn back" data-prev="7">Atrás</button>
+              <button type="submit" class="btn" id="submit" disabled>Ver horarios disponibles</button>
             </div>
             <p class="fine">Tus datos se usan solo para preparar tu diagnóstico.</p>
           </div>
+
         </form>
 
         <!-- Paso agenda (se muestra solo si califica) -->
@@ -450,77 +538,59 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </section>
 
-  <!-- ================= CASO ================= -->
-  <section class="block case" id="caso">
+  <!-- ================= TESTIMONIOS ================= -->
+  <section class="block proof" id="resultados">
     <div class="wrap">
-      <p class="case-kicker">Caso de éxito</p>
-      <h2>No era un problema de anuncios. Era un problema de orden.</h2>
-      <p class="sub">El caso de Ailén, profesora de inglés para profesionales senior. Tenía un programa high ticket que funcionaba y anuncios que no le traían a nadie que pudiera pagarlo.</p>
-
-      <div class="stats" aria-label="Resultados de Ailén">
-        <div class="stat main"><b>+USD 30.000</b><span>facturados desde que trabajamos juntos</span></div>
-        <div class="stat"><b>USD 12.000</b><span>solo en enero y febrero</span></div>
-        <div class="stat"><b>30 a 40</b><span>llamadas calificadas</span></div>
-        <div class="stat"><b>15</b><span>cierres</span></div>
+      <div class="proof-head">
+        <p class="case-kicker">Mensajes reales de mis clientas</p>
+        <h2>Así suena tu agenda cuando por fin llegan las personas correctas</h2>
+        <p class="sub">Capturas de WhatsApp de profesionales que ya vendían su programa y ordenaron su sistema de adquisición. Se tapó lo privado; las palabras son de ellas.</p>
       </div>
 
-      <div class="case-grid">
-        <div>
-          <figure class="vid" data-role="caso" id="caso-video">
-            <div class="vid-frame">
-              <iframe src="https://player.vimeo.com/video/1241372271?badge=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;vimeo_logo=0&amp;autopause=0&amp;playsinline=1&amp;player_id=0&amp;app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" title="El caso de Ailén"></iframe>
-              <button type="button" class="vid-sound" hidden>Tocá para escuchar</button>
-            </div>
-            <div class="vid-cta" hidden>
-              <a class="btn" href="#ficha" data-cta="ficha">Agendar mi diagnóstico</a>
-              <a class="btn btn-wa" href="#" target="_blank" rel="noopener" data-cta="wa">Escribirme por WhatsApp</a>
-            </div>
-          </figure>
+      <div class="proof-group">
+        <h3>Llegan agendas, y llegan listas para comprar</h3>
+        <p>“Me llegaron 6 agendas en un día y todas re mil calificadas.” Perfiles de YPF, Samsung y Mercado Libre, casi todos +40.</p>
+        <div class="shots n3">
+          <button type="button" class="shot" data-full="testimonios/ailen-6-agendas.webp" aria-label="Ampliar captura"><img src="testimonios/ailen-6-agendas.webp" alt="Captura de WhatsApp: Ailén cuenta que le llegaron 6 agendas en un día y todas muy calificadas" width="720" height="1558" loading="lazy" decoding="async"></button>
+          <button type="button" class="shot" data-full="testimonios/ailen-5-llamadas.webp" aria-label="Ampliar captura"><img src="testimonios/ailen-5-llamadas.webp" alt="Notificaciones de WhatsApp: Ailén avisa que tiene 5 llamadas de venta agendadas en el día" width="720" height="1558" loading="lazy" decoding="async"></button>
+          <button type="button" class="shot" data-full="testimonios/ailen-perfiles.webp" aria-label="Ampliar captura"><img src="testimonios/ailen-perfiles.webp" alt="Captura de WhatsApp: Ailén cuenta que los perfiles que le llegan son de empresas como YPF, Samsung y Mercado Libre, casi todos mayores de 40" width="720" height="1558" loading="lazy" decoding="async"></button>
         </div>
-
-        <ol class="timeline">
-          <li>
-            <h3>Antes</h3>
-            <p>Botón promocionar y campañas de mensajes con anuncios genéricos. Le hablaba a profesionales en general. Facturaba entre USD 1.000 y 1.500, sin constancia.</p>
-          </li>
-          <li>
-            <h3>Qué cambiamos</h3>
-            <p>Primero el mensaje: le empezamos a hablar a managers, gerentes y líderes de equipo, que tienen con qué pagar y a los que el inglés les frena la carrera. Después la estructura: todo al administrador de anuncios, con el objetivo y el evento de conversión puestos en agendas.</p>
-          </li>
-          <li>
-            <h3>Hoy</h3>
-            <p class="result">Más de USD 30.000 facturados</p>
-            <p class="result-sub">USD 12.000 solo en enero y febrero, con 30 a 40 llamadas calificadas y 15 cierres. Hoy recibe 3 a 4 llamadas de venta por semana.</p>
-          </li>
-        </ol>
       </div>
 
-      <div class="case-more">
-        <figure class="vid">
-            <figcaption class="vid-title">Cómo mejorar la calidad de tus leads desde Meta</figcaption>
-            <div class="vid-frame">
-              <iframe src="https://player.vimeo.com/video/1241372274?badge=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;vimeo_logo=0&amp;autopause=0&amp;playsinline=1&amp;player_id=0&amp;app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" title="Cómo mejorar la calidad de tus leads desde Meta"></iframe>
-              <button type="button" class="vid-sound" hidden>Tocá para escuchar</button>
-            </div>
-            <div class="vid-cta" hidden>
-              <a class="btn" href="#ficha" data-cta="ficha">Agendar mi diagnóstico</a>
-              <a class="btn btn-wa" href="#" target="_blank" rel="noopener" data-cta="wa">Escribirme por WhatsApp</a>
-            </div>
-          </figure>
-        <figure class="vid">
-            <figcaption class="vid-title">No siempre la más barata es la mejor campaña</figcaption>
-            <div class="vid-frame" style="aspect-ratio:16/9">
-              <iframe src="https://player.vimeo.com/video/1241372270?badge=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;vimeo_logo=0&amp;autopause=0&amp;playsinline=1&amp;player_id=0&amp;app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" title="No siempre la más barata es la mejor campaña"></iframe>
-              <button type="button" class="vid-sound" hidden>Tocá para escuchar</button>
-            </div>
-            <div class="vid-cta" hidden>
-              <a class="btn" href="#ficha" data-cta="ficha">Agendar mi diagnóstico</a>
-              <a class="btn btn-wa" href="#" target="_blank" rel="noopener" data-cta="wa">Escribirme por WhatsApp</a>
-            </div>
-          </figure>
+      <div class="proof-group">
+        <h3>Y se cierran sin pelear el precio</h3>
+        <p>“No hubo ninguna discusión del precio.” “Se cierra fácil cuando entran por la landing con el filtro.”</p>
+        <div class="shots n4">
+          <button type="button" class="shot" data-full="testimonios/sin-discusion-precio.webp" aria-label="Ampliar captura"><img src="testimonios/sin-discusion-precio.webp" alt="Captura de WhatsApp: una clienta cuenta que en la llamada no hubo ninguna discusión del precio y que fue un sí rotundo; dos ventas de tres llamadas" width="720" height="1132" loading="lazy" decoding="async"></button>
+          <button type="button" class="shot" data-full="testimonios/ailen-cierre-1200.webp" aria-label="Ampliar captura"><img src="testimonios/ailen-cierre-1200.webp" alt="Captura de WhatsApp: Ailén cierra un programa de 1.200 USD y cuenta que cerró bastante fácil" width="720" height="1558" loading="lazy" decoding="async"></button>
+          <button type="button" class="shot" data-full="testimonios/nina-cierra-facil.webp" aria-label="Ampliar captura"><img src="testimonios/nina-cierra-facil.webp" alt="Captura de WhatsApp: Nina cuenta que se cierra fácil cuando entran por la landing con el filtro y que cerró a 1.200 USD" width="720" height="1558" loading="lazy" decoding="async"></button>
+          <button type="button" class="shot" data-full="testimonios/ailen-vendi-dos.webp" aria-label="Ampliar captura"><img src="testimonios/ailen-vendi-dos.webp" alt="Captura de WhatsApp: Ailén cuenta que vendió dos programas en el día" width="720" height="1558" loading="lazy" decoding="async"></button>
+        </div>
+      </div>
+
+      <div class="proof-group">
+        <h3>Clientas que llegan alineadas con tu mensaje</h3>
+        <p>“Una clienta súper alineada con mi mensaje y mi servicio… la conexión que tuvimos fue inmediata y sostenida durante toda la llamada.”</p>
+        <div class="shots n2">
+          <button type="button" class="shot" data-full="testimonios/mar-primera-venta.webp" aria-label="Ampliar captura"><img src="testimonios/mar-primera-venta.webp" alt="Captura de WhatsApp: Mar cuenta que en su primera entrevista con una clienta alineada con su mensaje, la clienta paga el programa de 650 USD" width="720" height="1558" loading="lazy" decoding="async"></button>
+          <button type="button" class="shot" data-full="testimonios/mar-segunda-clienta.webp" aria-label="Ampliar captura"><img src="testimonios/mar-segunda-clienta.webp" alt="Captura de WhatsApp: Mar cuenta que su segunda clienta dice que sí y paga 650 USD para empezar el lunes" width="720" height="797" loading="lazy" decoding="async"></button>
+        </div>
+        <p class="proof-hint">Tocá una captura para verla en grande</p>
+      </div>
+
+      <div class="proof-cta">
+        <h3>Si tu programa ya funciona, tu agenda también puede verse así.</h3>
+        <p>Empezá por la ficha de diagnóstico: son 2 minutos y, si hay fit, elegís el horario ahí mismo.</p>
+        <a class="btn" href="#ficha" data-cta="ficha">Quiero mi diagnóstico gratis</a>
+        <p class="proof-fine">Capturas reales de WhatsApp; se tapó información privada. Los resultados dependen de la oferta y del proceso de venta de cada profesional y no están garantizados.</p>
       </div>
     </div>
   </section>
+
+  <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Captura ampliada">
+    <button type="button" class="lb-x" aria-label="Cerrar">×</button>
+    <img alt="">
+  </div>
 
   <!-- ================= FIT ================= -->
   <section class="block" id="fit">
@@ -613,7 +683,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var iniciada = false;
   var form = document.getElementById('form');
   var pages = form.querySelectorAll('.page');
-  var stepBars = [document.getElementById('s1'),document.getElementById('s2'),document.getElementById('s3')];
   var lead = {};
 
   /* ---------- Botones bajo los videos ---------- */
@@ -641,7 +710,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     ficha.classList.add('locked');
     form.inert = true;
     document.getElementById('lock').hidden = false;
-    document.getElementById('ficha-tip').hidden = true;
+    var tip = document.getElementById('ficha-tip'); if(tip) tip.hidden = true;
   }
   function fmt(sec){ sec = Math.max(0, Math.ceil(sec)); return Math.floor(sec/60) + ':' + ('0' + (sec%60)).slice(-2); }
   function lockProgress(watched, needed){
@@ -807,56 +876,82 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   try{ if(fbclid) sessionStorage.setItem('fbclid', fbclid); else fbclid = sessionStorage.getItem('fbclid') || ''; }catch(e){}
   function getCookie(n){ var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : ''; }
 
-  /* ---------- Validación ---------- */
-  var required = {
-    1:['profesion','programa','precio'],
-    2:['facturacion','origen','ads'],
-    3:['inversion','nombre','email','whatsapp','instagram']
-  };
+  /* ---------- Validación (una pregunta por pantalla) ---------- */
+  var STEPS = [['profesion'], ['programa'], ['precio'], ['facturacion'], ['origen'], ['ads'], ['inversion'], ['nombre', 'email', 'whatsapp', 'instagram']];
+  var TOTAL = STEPS.length, cur = 1;
+  function stepValid(n){ return STEPS[n-1].every(valid); }
+  function markInvalid(n){ STEPS[n-1].forEach(function(nm){ if(!valid(nm)) qEl(nm).classList.add('invalid'); }); }
   function val(name){
     var el = form.elements[name];
     if(!el) return '';
     if(el instanceof RadioNodeList) return el.value;
     return (el.value||'').trim();
   }
-  function validate(page){
-    var ok = true, first = null;
-    required[page].forEach(function(name){
-      var v = val(name);
-      var valid = !!v;
-      if(name === 'email') valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-      if(name === 'whatsapp') valid = /^\+?\d{1,4}$/.test(val('wa_codigo').replace(/\s/g,'')) && v.replace(/\D/g,'').length >= 6;
-      var q = form.querySelector('[data-name="'+name+'"]');
-      q.classList.toggle('invalid', !valid);
-      if(!valid){ ok = false; if(!first) first = q; }
-    });
-    if(first){ var f = first.querySelector('input'); if(f) f.focus(); }
-    return ok;
+  function valid(name){
+    var v = val(name);
+    if(name === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    if(name === 'whatsapp'){
+      var digits = v.replace(/\D/g,'');
+      if(v.charAt(0) === '+') return digits.length >= 8;      // escribió el número completo con + en este campo
+      return /^\+?\d{1,4}$/.test(val('wa_codigo').replace(/\s/g,'')) && digits.length >= 6;
+    }
+    return !!v;
   }
-  form.addEventListener('change', function(e){
-    var q = e.target.closest('.q'); if(q) q.classList.remove('invalid');
+  function qEl(name){ return form.querySelector('[data-name="'+name+'"]'); }
+  function currentBtn(){ var pg = form.querySelector('.page:not([hidden])'); return pg && pg.querySelector('[data-next], #submit'); }
+  function refreshNext(){ var b = currentBtn(); if(b) b.disabled = !stepValid(cur); }
+  function onEdit(e){
+    var q = e.target.closest('.q');
+    if(q){ q.classList.remove('invalid'); q.dataset.touched = '1'; }
+    refreshNext();
+  }
+  form.addEventListener('change', onEdit);
+  form.addEventListener('input', onEdit);
+  // al salir de un campo que ya tocó y quedó inválido, mostramos el error
+  form.addEventListener('focusout', function(e){
+    var q = e.target.closest && e.target.closest('.q'); if(!q || !q.dataset.touched) return;
+    var name = q.getAttribute('data-name');
+    if(!valid(name)) q.classList.add('invalid');
   });
-  form.addEventListener('input', function(e){
-    var q = e.target.closest('.q'); if(q) q.classList.remove('invalid');
+  // Enter: pasa al campo siguiente; en el último campo avanza (o envía en el último paso)
+  form.addEventListener('keydown', function(e){
+    if(e.key !== 'Enter' || !(e.target.tagName === 'INPUT' && e.target.type !== 'radio')) return;
+    e.preventDefault();
+    var pg = e.target.closest('.page');
+    var inputs = [].slice.call(pg.querySelectorAll('input[type=text],input[type=email],input[type=tel]'));
+    var i = inputs.indexOf(e.target);
+    if(i > -1 && i < inputs.length - 1){ inputs[i+1].focus(); return; }
+    var b = currentBtn(); if(b && !b.disabled) b.click();
   });
 
-  /* ---------- Navegación entre páginas ---------- */
-  function show(n){
+  /* ---------- Navegación entre preguntas ---------- */
+  function setProgress(n){
+    document.getElementById('prog-fill').style.width = (n / TOTAL * 100) + '%';
+    document.getElementById('prog-label').textContent = 'Paso ' + n + ' de ' + TOTAL;
+  }
+  function show(n, focusInput){
+    cur = n;
     pages.forEach(function(p){ p.hidden = p.dataset.page !== String(n); });
-    stepBars.forEach(function(b,i){ b.classList.toggle('on', i < n); });
+    setProgress(n);
+    refreshNext();
+    var f = pages[n-1].querySelector('input[type=text],input[type=email],input[type=tel]');
+    if(f && focusInput) f.focus({preventScroll:true});
     var ficha = document.getElementById('ficha');
     if(ficha.getBoundingClientRect().top < 0) ficha.scrollIntoView({block:'start'});
   }
+  setProgress(1);
   form.addEventListener('click', function(e){
-    var next = e.target.getAttribute('data-next');
-    var prev = e.target.getAttribute('data-prev');
-    if(next){ var cur = Number(next) - 1; if(validate(cur)){
+    var btn = e.target.closest('button'); if(!btn) return;
+    var next = btn.getAttribute('data-next');
+    var prev = btn.getAttribute('data-prev');
+    if(next){
+      if(!stepValid(cur)){ markInvalid(cur); return; }
       dl('ficha_paso', {paso: cur});
       cl('ficha_paso_' + cur);
-      if(cur === 1 && !iniciada){ iniciada = true; fbq('trackCustom', 'FichaIniciada'); }   // volumen intermedio: respondió el paso 1 y siguió
-      show(Number(next));
-    } }
-    if(prev){ show(Number(prev)); }
+      if(cur === 3 && !iniciada){ iniciada = true; fbq('trackCustom', 'FichaIniciada'); }   // volumen intermedio: ya respondió programa y precio y siguió
+      show(Number(next), true);
+    }
+    if(prev){ show(Number(prev), true); }
   });
 
   /* ---------- Calificación ---------- */
@@ -879,16 +974,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   /* ---------- Submit ---------- */
   form.addEventListener('submit', function(e){
     e.preventDefault();
-    if(!validate(3)) return;
+    if(cur < TOTAL){ var b0 = currentBtn(); if(b0 && !b0.disabled) b0.click(); return; }   // Enter antes de la última pregunta: solo avanza
+    if(!stepValid(cur)){ markInvalid(cur); return; }
     var btn = document.getElementById('submit');
     btn.disabled = true;
 
     ['profesion','programa','precio','facturacion','origen','ads','inversion','nombre','email','whatsapp','instagram']
       .forEach(function(k){ lead[k] = val(k); });
-    lead.whatsapp = '+' + val('wa_codigo').replace(/\D/g,'') + ' ' + lead.whatsapp;
+    // si escribió el número completo con + en el campo del número, no duplicamos el código de país
+    lead.whatsapp = (lead.whatsapp.charAt(0) === '+') ? '+' + lead.whatsapp.replace(/\D/g,'') : '+' + val('wa_codigo').replace(/\D/g,'') + ' ' + lead.whatsapp;
     Object.keys(utm).forEach(function(k){ lead[k] = utm[k]; });
     lead.califica = califica(lead) ? 'si' : 'no';
-    dl('ficha_paso', {paso: 3});
+    dl('ficha_paso', {paso: TOTAL});
+    cl('ficha_paso_' + TOTAL);
     fbq('track', 'SubmitApplication');      // completó la ficha, califique o no (evento con más volumen)
     cl('ficha_enviada'); cl(lead.califica === 'si' ? 'ficha_califica' : 'ficha_no_califica');
     dl('generate_lead', {califica: lead.califica, programa: lead.programa, precio: lead.precio, fuente: utm.utm_source || 'directo'});
@@ -917,7 +1015,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   function openCalendly(){
     form.hidden = true;
     document.getElementById('ficha-sub').textContent = 'Último paso: elegí día y horario.';
-    stepBars.forEach(function(b){ b.classList.add('on'); });
+    document.getElementById('prog-fill').style.width = '100%';
+    document.getElementById('prog-label').textContent = 'Último paso';
     document.getElementById('cal-step').hidden = false;
     document.getElementById('ficha').scrollIntoView({block:'start'});
 
@@ -951,6 +1050,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       setTimeout(function(){ location.href = C.GRACIAS_URL; }, 900);
     }
   });
+})();
+</script>
+<script>
+/* Testimonios: ver las capturas en grande */
+(function(){
+  var lb = document.getElementById('lb'); if(!lb) return;
+  var big = lb.querySelector('img');
+  function dl(ev, p){ window.dataLayer = window.dataLayer || []; var o = {event: ev}; for(var k in (p||{})) o[k] = p[k]; window.dataLayer.push(o); }
+  function close(){ lb.hidden = true; document.body.style.overflow = ''; big.removeAttribute('src'); }
+  document.addEventListener('click', function(e){
+    var sh = e.target.closest && e.target.closest('.shot');
+    if(sh){
+      var src = sh.getAttribute('data-full'), im = sh.querySelector('img');
+      big.src = src; big.alt = im ? im.alt : '';
+      lb.hidden = false; lb.scrollTop = 0; document.body.style.overflow = 'hidden';
+      var nombre = src.split('/').pop().replace('.webp','');
+      dl('testimonio_ampliado', {captura: nombre});
+      try{ if(window.clarity) window.clarity('event', 'testimonio_ampliado'); }catch(err){}
+      return;
+    }
+    if(!lb.hidden && (e.target === lb || e.target.closest('.lb-x') || e.target === big)) close();
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !lb.hidden) close(); });
 })();
 </script>
 </body>
