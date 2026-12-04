@@ -1075,5 +1075,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !lb.hidden) close(); });
 })();
 </script>
+<script>
+/* Si las capturas no están en /testimonios/, las busca en la raíz del sitio */
+(function(){
+  document.querySelectorAll('.shot img').forEach(function(im){
+    im.addEventListener('error', function(){
+      if (im.dataset.fb) return; im.dataset.fb = '1';
+      var f = im.getAttribute('src').replace('testimonios/','');
+      im.src = f;
+      var b = im.closest('.shot'); if (b) b.setAttribute('data-full', f);
+    });
+  });
+})();
+</script>
 </body>
 </html>
