@@ -392,9 +392,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <fieldset class="q" data-name="programa">
               <legend>¿Tenés un programa high ticket armado?</legend>
               <div class="opts">
-                <label class="opt"><input type="radio" name="programa" value="si_vendido"><span>Sí, y ya lo vendí</span></label>
-                <label class="opt"><input type="radio" name="programa" value="si_sin_vender"><span>Sí, pero todavía no lo vendí</span></label>
-                <label class="opt"><input type="radio" name="programa" value="sesiones"><span>No, vendo sesiones sueltas</span></label>
+                <label class="opt"><input type="radio" name="programa" value="si_vendido"><span>Sí, ya lo vendí</span></label>
+                <label class="opt"><input type="radio" name="programa" value="si_sin_vender"><span>Lo tengo armado pero todavía no lo vendí</span></label>
+                <label class="opt"><input type="radio" name="programa" value="sesiones"><span>Vendo sesiones sueltas, quiero armar un programa</span></label>
+                <label class="opt"><input type="radio" name="programa" value="sin_servicio"><span>Todavía no ofrezco un servicio profesional</span></label>
               </div>
               <p class="err">Elegí una opción.</p>
             </fieldset>
@@ -478,10 +479,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <!-- Paso 7 de 8 -->
           <div class="page" data-page="7" hidden>
             <fieldset class="q" data-name="inversion">
-              <legend>Si vemos que hay fit, ¿estás en condiciones de invertir en resolverlo en los próximos 30 días?</legend>
+              <legend>Si vemos que hay fit, ¿estás en condiciones de avanzar con el servicio en los próximos 30 días?</legend>
               <div class="opts">
                 <label class="opt"><input type="radio" name="inversion" value="si"><span>Sí, si veo que tiene sentido</span></label>
-                <label class="opt"><input type="radio" name="inversion" value="no"><span>No por ahora, solo quiero información</span></label>
+                <label class="opt"><input type="radio" name="inversion" value="evaluar"><span>Quiero ver primero cómo funciona y evaluar la inversión</span></label>
+                <label class="opt"><input type="radio" name="inversion" value="no"><span>No por ahora</span></label>
               </div>
               <p class="err">Elegí una opción.</p>
             </fieldset>
@@ -526,7 +528,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         </form>
 
-        <!-- Paso agenda (se muestra solo si califica) -->
+        <!-- Paso agenda (se muestra si el nivel es Califica o A revisar) -->
         <div id="cal-step" hidden>
           <div class="cal-intro">
             <h3>Hay fit. Elegí tu horario.</h3>
@@ -955,12 +957,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   });
 
   /* ---------- Calificación ---------- */
-  function califica(d){
-    if(d.programa !== 'si_vendido') return false;   // necesita programa ya vendido
-    if(d.precio === 'menos_500') return false;      // ticket mínimo
-    if(d.inversion === 'no') return false;          // sin intención de invertir
-    return true;
+  var FORM_VERSION = 'v2';
+  // Tres niveles, en este orden de prioridad:
+  //  1) no_califica: no ofrece un servicio profesional, o respondió "No por ahora"
+  //  2) a_revisar:   quiere evaluar la inversión primero, o su servicio cuesta < USD 500 y factura < USD 1.000 al mes
+  //  3) califica:    cualquier otro caso
+  function nivelDe(d){
+    if(d.programa === 'sin_servicio' || d.inversion === 'no') return 'no_califica';
+    if(d.inversion === 'evaluar' || (d.precio === 'menos_500' && d.facturacion === 'menos_1k')) return 'a_revisar';
+    return 'califica';
   }
+  var CALIFICA_POR_NIVEL = {califica: 'si', a_revisar: 'revisar', no_califica: 'no'};
 
   /* ---------- Envío a Google Sheets (Apps Script) ---------- */
   function sendToSheets(d){
@@ -984,12 +991,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     // si escribió el número completo con + en el campo del número, no duplicamos el código de país
     lead.whatsapp = (lead.whatsapp.charAt(0) === '+') ? '+' + lead.whatsapp.replace(/\D/g,'') : '+' + val('wa_codigo').replace(/\D/g,'') + ' ' + lead.whatsapp;
     Object.keys(utm).forEach(function(k){ lead[k] = utm[k]; });
-    lead.califica = califica(lead) ? 'si' : 'no';
+    lead.nivel = nivelDe(lead);
+    lead.califica = CALIFICA_POR_NIVEL[lead.nivel];     // si / revisar / no
+    lead.form_version = FORM_VERSION;
+    var evParams = {nivel: lead.nivel, form_version: FORM_VERSION};
     dl('ficha_paso', {paso: TOTAL});
     cl('ficha_paso_' + TOTAL);
-    fbq('track', 'SubmitApplication');      // completó la ficha, califique o no (evento con más volumen)
-    cl('ficha_enviada'); cl(lead.califica === 'si' ? 'ficha_califica' : 'ficha_no_califica');
-    dl('generate_lead', {califica: lead.califica, programa: lead.programa, precio: lead.precio, fuente: utm.utm_source || 'directo'});
+    fbq('track', 'SubmitApplication', evParams);   // completó la ficha, en cualquier nivel (evento con más volumen)
+    cl('ficha_enviada'); cl('ficha_' + lead.nivel);
+    dl('generate_lead', {califica: lead.califica, nivel: lead.nivel, form_version: FORM_VERSION, programa: lead.programa, precio: lead.precio, fuente: utm.utm_source || 'directo'});
     lead.fecha = new Date().toISOString();
     lead.estado = 'formulario';
     // Datos para que Meta reconozca a la persona cuando se registre la venta (Conversions API)
@@ -1001,8 +1011,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     try{ sessionStorage.setItem('lead', JSON.stringify({nombre:lead.nombre, whatsapp:lead.whatsapp})); }catch(err){}
 
     sendToSheets(lead).then(function(){
-      if(lead.califica === 'si'){
-        fbq('track', 'Lead');               // Lead = completó la ficha y califica
+      if(lead.nivel !== 'no_califica'){
+        fbq('track', 'Lead', evParams);     // Lead = completó la ficha y ve el calendario (Califica o A revisar)
         openCalendly();
       } else {
         fbq('trackCustom', 'NoCalifica');   // útil para excluir audiencias
