@@ -394,8 +394,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <div class="opts">
                 <label class="opt"><input type="radio" name="programa" value="si_vendido"><span>Sí, ya lo vendí</span></label>
                 <label class="opt"><input type="radio" name="programa" value="si_sin_vender"><span>Lo tengo armado pero todavía no lo vendí</span></label>
-                <label class="opt"><input type="radio" name="programa" value="sesiones"><span>Vendo sesiones sueltas, quiero armar un programa</span></label>
-                <label class="opt"><input type="radio" name="programa" value="sin_servicio"><span>Todavía no ofrezco un servicio profesional</span></label>
+                <label class="opt"><input type="radio" name="programa" value="sesiones"><span>No, vendo sesiones sueltas</span></label>
               </div>
               <p class="err">Elegí una opción.</p>
             </fieldset>
@@ -959,11 +958,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   /* ---------- Calificación ---------- */
   var FORM_VERSION = 'v2';
   // Tres niveles, en este orden de prioridad:
-  //  1) no_califica: no ofrece un servicio profesional, o respondió "No por ahora"
+  //  1) no_califica: respondió "No por ahora"
   //  2) a_revisar:   quiere evaluar la inversión primero, o su servicio cuesta < USD 500 y factura < USD 1.000 al mes
   //  3) califica:    cualquier otro caso
   function nivelDe(d){
-    if(d.programa === 'sin_servicio' || d.inversion === 'no') return 'no_califica';
+    if(d.inversion === 'no') return 'no_califica';
     if(d.inversion === 'evaluar' || (d.precio === 'menos_500' && d.facturacion === 'menos_1k')) return 'a_revisar';
     return 'califica';
   }
